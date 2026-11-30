@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Krish Mali — Software Developer</title>
+<title>Krish Mali | Full Stack Developer</title>
+<meta name="description" content="Krish Mali, full stack developer in Pune. Java, Spring Boot, React, Next.js and Flutter." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,15 +49,6 @@
   section{padding:110px 0; position:relative;}
   @media (max-width:720px){ section{padding:70px 0;} }
 
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:var(--font-mono); font-weight:700; font-size:12px;
-    letter-spacing:1.5px; text-transform:uppercase;
-    background:var(--yellow); border:var(--border); border-radius:100px;
-    padding:6px 16px; box-shadow:var(--shadow-c-sm);
-    transform:rotate(-2deg);
-    margin-bottom:26px;
-  }
   h2.section-title{
     font-family:var(--font-display); font-weight:900;
     font-size:clamp(32px,4.6vw,52px);
@@ -68,19 +60,6 @@
     padding:0 6px; display:inline-block; border:var(--border); border-radius:6px;
     transform:rotate(-1.2deg);
   }
-
-  /* ---------- decorative shapes ---------- */
-  .shape{ position:absolute; border:var(--border); pointer-events:none; }
-  .shape.circle{ border-radius:50%; }
-  .shape.star{
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    border:none;
-  }
-  .float{ animation: floaty 5s ease-in-out infinite; }
-  @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); } 50%{ transform:translateY(-14px) rotate(var(--r,0deg)); } }
-  .spin-slow{ animation: spin 14s linear infinite; }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ .float, .spin-slow{ animation:none; } }
 
   /* ---------- NAV ---------- */
   nav{
@@ -112,16 +91,16 @@
   .nav-links a:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink); }
   .nav-links a:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
   .burger{
-    display:none; width:42px; height:42px; border:var(--border); border-radius:8px;
+    display:none; padding:0; width:42px; height:42px; border:var(--border); border-radius:8px;
     background:var(--yellow); box-shadow:var(--shadow-c-sm); cursor:pointer; position:relative;
   }
   .burger span, .burger span::before, .burger span::after{
     content:''; position:absolute; left:10px; width:20px; height:2.5px; background:var(--ink);
   }
   .burger span{top:19px;}
-  .burger span::before{top:-6px;}
-  .burger span::after{top:6px;}
-  @media (max-width:860px){
+  .burger span::before{top:-6px; left:0;}
+  .burger span::after{top:6px; left:0;}
+  @media (max-width:940px){
     .nav-links{display:none;}
     .burger{display:block;}
   }
@@ -170,18 +149,18 @@
   }
   .btn:hover{ transform:translate(-3px,-3px); box-shadow:11px 11px 0 var(--ink); }
   .btn:active{ transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+  @media (max-width:420px){ .btn{ padding:13px 18px; font-size:14px; } }
   .btn-primary{background:var(--yellow); color:var(--ink);}
   .btn-outline{background:var(--surface); color:var(--ink);}
 
   .id-card{
-    position:absolute; top:-10px; right:0; width:230px;
+    position:absolute; top:-10px; right:28px; width:230px;
     background:var(--surface); border:var(--border-thick); border-radius:16px;
     box-shadow:var(--shadow-c-lg); padding:20px; transform:rotate(4deg);
     z-index:3;
   }
   .id-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
   .id-card-brand{ font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-  .id-pulse{ width:8px; height:8px; border-radius:50%; background:var(--green); border:2px solid var(--ink); }
   .id-avatar{
     width:60px; height:60px; border-radius:50%; margin-bottom:12px;
     display:flex; align-items:center; justify-content:center;
@@ -193,14 +172,8 @@
   .id-meta{margin-top:14px; padding-top:12px; border-top:2px dashed var(--ink); display:grid; grid-template-columns:1fr 1fr; gap:9px;}
   .id-meta div span{display:block; font-family:var(--font-mono); font-size:8.5px; text-transform:uppercase; color:var(--muted); margin-bottom:2px;}
   .id-meta div b{font-size:11.5px;}
+  @media (min-width:861px){ .hero-title, .hero-sub{ margin-right:280px; } h1.hero-title{ font-size:clamp(44px, 7vw, 92px); } }
   @media (max-width:860px){ .id-card{ position:static; margin:34px auto 0; transform:rotate(-2deg); } }
-
-  .hero-hint{
-    position:absolute; bottom:10px; left:0;
-    font-family:var(--font-mono); font-size:11px; font-weight:700;
-    letter-spacing:1px; text-transform:uppercase; color:var(--muted);
-  }
-  @media (max-width:720px){ .hero-hint{ display:none; } }
 
   /* ---------- ABOUT ---------- */
   #about .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:50px;}
@@ -211,13 +184,11 @@
   .stat-card{
     background:var(--surface); border:var(--border-thick); border-radius:14px;
     padding:22px; box-shadow:var(--shadow-c); text-align:center;
-    transition:transform .15s ease, box-shadow .15s ease;
   }
   .stat-card:nth-child(1){background:var(--yellow);}
   .stat-card:nth-child(2){background:var(--green);}
   .stat-card:nth-child(3){background:var(--pink);}
   .stat-card:nth-child(4){background:var(--blue);}
-  .stat-card:hover{ transform:translate(-3px,-3px); box-shadow:10px 10px 0 var(--ink); }
   .stat-num{font-family:var(--font-display); font-weight:900; font-size:32px;}
   .stat-label{font-family:var(--font-mono); font-size:11px; font-weight:700; margin-top:4px; text-transform:uppercase;}
 
@@ -228,14 +199,9 @@
   .skill-card{
     background:var(--surface); border:var(--border-thick); border-radius:16px;
     padding:26px; box-shadow:var(--shadow-c);
-    transition:transform .15s ease, box-shadow .15s ease;
   }
-  .skill-card:hover{ transform:translate(-4px,-4px); box-shadow:11px 11px 0 var(--ink); }
   .skill-swatch{ width:36px; height:36px; border-radius:8px; border:var(--border); margin-bottom:16px; }
-  .skill-card h3{font-family:var(--font-display); font-weight:700; font-size:19px; margin-bottom:8px;}
-  .skill-card p{font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:16px; font-weight:500;}
-  .skill-bar{ height:10px; background:var(--bg); border:var(--border); border-radius:6px; overflow:hidden; margin-bottom:14px; }
-  .skill-bar i{ display:block; height:100%; width:0; transition:width 1s cubic-bezier(.16,.9,.3,1); }
+  .skill-card h3{font-family:var(--font-display); font-weight:700; font-size:19px; margin-bottom:14px;}
   .tag-row{display:flex; flex-wrap:wrap; gap:7px;}
   .tag{
     font-family:var(--font-mono); font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:6px;
@@ -248,15 +214,11 @@
   .project-card{
     background:var(--surface); border:var(--border-thick); border-radius:18px;
     overflow:hidden; box-shadow:var(--shadow-c);
-    transition:transform .15s ease, box-shadow .15s ease;
+    display:flex; flex-direction:column;
   }
-  .project-card:hover{ transform:translate(-4px,-4px); box-shadow:11px 11px 0 var(--ink); }
   .project-band{ height:14px; border-bottom:var(--border-thick); }
-  .project-card .inner{ padding:28px; }
-  .project-card .idx{
-    font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--muted);
-    display:inline-block; margin-bottom:10px;
-  }
+  .project-card .inner{ padding:28px; flex:1; display:flex; flex-direction:column; }
+  .project-card .tag-row{ margin-top:auto; }
   .project-card h3{font-family:var(--font-display); font-size:23px; font-weight:700; margin-bottom:12px;}
   .project-card p{color:var(--muted); font-size:14.5px; line-height:1.75; margin-bottom:20px; font-weight:500;}
   .project-links{display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;}
@@ -266,6 +228,7 @@
     display:inline-flex; align-items:center; gap:6px;
     transition:transform .15s ease, box-shadow .15s ease;
   }
+  .note{ font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--muted); padding:9px 0; }
   .link-chip:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
 
   /* ---------- TIMELINE ---------- */
@@ -284,19 +247,13 @@
   .t-date{font-family:var(--font-mono); font-size:12px; font-weight:700; background:var(--green); border:2px solid var(--ink); display:inline-block; padding:3px 10px; border-radius:6px; margin-bottom:10px;}
   .t-role{font-family:var(--font-display); font-size:20px; font-weight:700; margin:2px 0 2px;}
   .t-company{color:var(--muted); font-size:13.5px; font-weight:600;}
-  .t-bullets{margin-top:14px; display:none;}
-  .t-item.open .t-bullets{display:block;}
+  .t-bullets{margin-top:14px;}
   .t-bullets li{color:var(--muted); font-size:13.5px; padding:6px 0; padding-left:18px; position:relative; font-weight:500;}
   .t-bullets li::before{content:'▸'; position:absolute; left:0; top:5px; font-weight:900;}
-  .t-toggle{
-    font-family:var(--font-mono); font-size:11px; font-weight:700; cursor:pointer; margin-top:12px;
-    display:inline-block; border:2px solid var(--ink); border-radius:6px; padding:5px 10px; background:var(--bg);
-  }
-
   /* ---------- CONTACT ---------- */
   #contact .contact-box{
     text-align:center; background:var(--surface); border:var(--border-thick); border-radius:24px;
-    padding:70px 30px; box-shadow:var(--shadow-c-lg); position:relative; overflow:hidden;
+    padding:70px 30px; box-shadow:var(--shadow-c-lg); 
   }
   #contact h2.big{
     font-family:var(--font-display); font-weight:900; font-size:clamp(30px,5vw,52px);
@@ -305,15 +262,12 @@
   #contact p.sub{color:var(--muted); margin-bottom:36px; font-weight:600; font-size:15.5px;}
   #contact .hero-actions{justify-content:center;}
 
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
   footer{border-top:var(--border-thick); padding:30px 0; text-align:center; font-size:12.5px; font-weight:600; font-family:var(--font-mono); background:var(--bg);}
   footer .hl{ background:var(--yellow); padding:2px 8px; border-radius:4px; border:2px solid var(--ink); }
 </style>
 </head>
 <body>
-
-<div class="shape circle float" style="width:70px;height:70px;background:var(--blue);top:130px;left:4%;--r:0deg;" aria-hidden="true"></div>
-<div class="shape star spin-slow" style="width:60px;height:60px;background:var(--pink);top:600px;right:6%;" aria-hidden="true"></div>
-<div class="shape circle float" style="width:44px;height:44px;background:var(--green);bottom:120px;left:8%;--r:8deg;" aria-hidden="true"></div>
 
 <nav>
   <div class="nav-inner">
@@ -325,7 +279,7 @@
       <li><a href="#timeline">Timeline</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="burger" id="burger"><span></span></div>
+    <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
   </div>
 </nav>
 <div id="mobile-menu">
@@ -338,48 +292,41 @@
 
 <section id="hero">
   <div class="wrap hero-inner">
+    <div class="hero-tag"><span class="dot-live"></span> OPEN TO SDE / FULL STACK ROLES</div>
+    <h1 class="hero-title">I build <span class="hl">full stack</span><br>web apps.</h1>
+    <p class="hero-sub">I'm Krish, a developer from Pune. I mostly work with Java and Spring Boot on the backend, React or Next.js on the web, and Flutter on mobile.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">See my projects</a>
+      <a href="#contact" class="btn btn-outline">Contact me</a>
+    </div>
     <div class="id-card">
-      <div class="id-card-top">
-        <span class="id-card-brand">Access Badge</span>
-        <span class="id-pulse"></span>
-      </div>
       <div class="id-avatar">KM</div>
       <div class="id-name">Krish Mali</div>
-      <div class="id-role">Java · Spring Boot · Flutter</div>
+      <div class="id-role">Full Stack Developer</div>
       <div class="id-meta">
         <div><span>Based in</span><b>Pune, IN</b></div>
-        <div><span>Status</span><b>Open</b></div>
-        <div><span>Focus</span><b>AI + Backend</b></div>
-        <div><span>ID</span><b>KM-2026</b></div>
+        <div><span>Graduating</span><b>Mar 2027</b></div>
+        <div><span>Degree</span><b>B.Tech AI &amp; DS</b></div>
+        <div><span>CGPA</span><b>7.5+ / 10</b></div>
       </div>
     </div>
-
-    <div class="hero-tag"><span class="dot-live"></span> OPEN TO OPPORTUNITIES</div>
-    <h1 class="hero-title">Building <span class="hl">intelligent</span><br>backends.</h1>
-    <p class="hero-sub">I'm Krish — a Software Developer from Pune working across Java, Spring Boot, Spring AI, Python and Flutter. I like APIs that hold up under load and apps that feel instant.</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">See the work →</a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
-    </div>
   </div>
-  <div class="hero-hint">↓ scroll to explore</div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <div class="eyebrow">About</div>
-    <h2 class="section-title">Not just shipping features — <span class="underline-mark">understanding the systems</span> underneath them.</h2>
+    <h2 class="section-title">About <span class="underline-mark">me</span></h2>
     <div class="about-grid">
       <div>
-        <p>I'm a <strong>4th-year AI &amp; Data Science student</strong> at ASSIMS IOIT, Pune, with hands-on depth in <strong>Java, Spring Boot and Flutter</strong>. Most of my work lives at the intersection of backend engineering and mobile — APIs that are secure and scalable, apps that feel fast.</p>
-        <p>Currently building with <strong>Java, Spring Boot, Spring AI, PostgreSQL, Docker and Flutter</strong>, while going deeper into data science with Python, Pandas and Scikit-learn on the side.</p>
-        <p>I've completed three internships — most recently as a <strong>Data Analyst at LingoBREEZE</strong> — shipping production Flutter apps and ML-driven insights to real users. That's where I learned the gap between "it works" and "it ships."</p>
+        <p>I'm studying <strong>AI &amp; Data Science</strong> at AISSMS Institute of Information Technology, Pune, and graduate in March 2027.</p>
+        <p>Recently I built <strong>Squad</strong>, a team-formation platform where people joining at the same moment can't push a team over capacity. I also built and launched an ordering site for <strong>ColdSipy</strong>, a home-run cold coffee business in Nanded City.</p>
+        <p>Before that I interned at <strong>Happy</strong> and <strong>Ricoz India</strong>, building Flutter apps and the services behind them. I've also won two hackathons: Techathon and the AI Summit hackathon.</p>
       </div>
       <div class="stat-grid">
-        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Internships</div></div>
-        <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Certificates</div></div>
-        <div class="stat-card"><div class="stat-num">4th</div><div class="stat-label">Year @ ASSIMS</div></div>
-        <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Curiosity</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Hackathons won</div></div>
+        <div class="stat-card"><div class="stat-num">~60</div><div class="stat-label">Tests in Squad</div></div>
+        <div class="stat-card"><div class="stat-num">100</div><div class="stat-label">Virtual users in load tests</div></div>
+        <div class="stat-card"><div class="stat-num">50</div><div class="stat-label">Users racing for one seat in tests</div></div>
       </div>
     </div>
   </div>
@@ -387,24 +334,21 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="eyebrow">Capabilities</div>
-    <h2 class="section-title">Here's the <span class="underline-mark">stack</span> I build with.</h2>
+    <h2 class="section-title">Tech <span class="underline-mark">stack</span></h2>
     <div class="skill-grid" id="skill-grid"></div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <div class="eyebrow">Selected work</div>
-    <h2 class="section-title">Four things I've <span class="underline-mark">actually shipped</span>.</h2>
+    <h2 class="section-title"><span class="underline-mark">Projects</span></h2>
     <div class="project-grid" id="project-grid"></div>
   </div>
 </section>
 
 <section id="timeline">
   <div class="wrap">
-    <div class="eyebrow">Timeline</div>
-    <h2 class="section-title">Where the time <span class="underline-mark">went</span>.</h2>
+    <h2 class="section-title">Experience &amp; <span class="underline-mark">education</span></h2>
     <div class="timeline" id="timeline-list"></div>
   </div>
 </section>
@@ -412,44 +356,43 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact-box">
-      <div class="shape circle" style="width:40px;height:40px;background:var(--yellow);top:26px;left:26px;" aria-hidden="true"></div>
-      <div class="shape star" style="width:36px;height:36px;background:var(--blue);bottom:24px;right:30px;" aria-hidden="true"></div>
-      <div class="eyebrow" style="justify-content:center;">Let's build</div>
-      <h2 class="big">Have a project in mind?<br>Let's make it real.</h2>
-      <p class="sub">Open to freelance work, internships, and collaborations.</p>
+      <h2 class="big">Get in touch</h2>
+      <p class="sub">I'm looking for a full stack developer or SDE role. Email is the best way to reach me.</p>
       <div class="hero-actions">
-        <a href="mailto:krishmali1125@gmail.com?subject=Hello Krish!" class="btn btn-primary">Send an email</a>
+        <a href="mailto:krishmali1125@gmail.com" class="btn btn-primary">krishmali1125@gmail.com</a>
         <a href="https://github.com/Krissh1102" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+        <a href="https://linkedin.com/in/krish-mali-bba2a7421" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/Krishhh1" target="_blank" rel="noopener" class="btn btn-outline">LeetCode ↗</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer>Designed &amp; built by <span class="hl">Krish Mali</span> · Pune, Maharashtra</footer>
+<footer><span class="hl">Krish Mali</span> · Pune, Maharashtra</footer>
 
 <script>
 (function(){
   "use strict";
 
   var SKILLS = [
-    { name:'Java & Spring Boot', desc:'Spring Boot, Spring AI, REST APIs, JDBC — backend systems built to scale.', pct:85, tags:['Java','Spring Boot','Spring AI'], color:'var(--blue)' },
-    { name:'Flutter & Dart', desc:'Cross-platform mobile apps — pixel-perfect and production-ready.', pct:85, tags:['Dart','Firebase','FlutterFlow'], color:'var(--pink)' },
-    { name:'Python & Data Science', desc:'Pandas, NumPy and Scikit-learn for data pipelines and ML models.', pct:78, tags:['Pandas','NumPy','Scikit-learn'], color:'var(--yellow)' },
-    { name:'Databases', desc:'Relational and NoSQL data stores for real production workloads.', pct:80, tags:['PostgreSQL','MongoDB','Firestore'], color:'var(--green)' },
-    { name:'DevOps & Tools', desc:'Containerizing and shipping software the right way.', pct:70, tags:['Docker','Git','Postman'], color:'var(--purple)' },
-    { name:'AI-Powered Apps', desc:'Applying Spring AI and ML models inside real product features.', pct:72, tags:['Spring AI','LLM APIs','ML'], color:'var(--blue)' }
+    { name:'Languages', tags:['Java','JavaScript','TypeScript','Python','SQL','Dart'], color:'var(--yellow)' },
+    { name:'Backend', tags:['Spring Boot','Spring MVC','Spring Security (JWT)','Spring AI','Node.js','Flask','REST APIs','Microservices'], color:'var(--blue)' },
+    { name:'Frontend & mobile', tags:['React','Next.js','Tailwind CSS','HTML/CSS','Flutter'], color:'var(--pink)' },
+    { name:'Databases', tags:['PostgreSQL','MySQL','MongoDB','Firestore','Supabase','Prisma','Flyway'], color:'var(--green)' },
+    { name:'Testing', tags:['JUnit','Testcontainers','k6','Concurrency testing'], color:'var(--purple)' },
+    { name:'Cloud & DevOps', tags:['AWS','Docker','Docker Compose','GitHub Actions','Cloudflare Workers','Vercel','Linux'], color:'var(--blue)' }
   ];
   var PROJECTS = [
-    { idx:'01', title:'Wakepop', desc:'A Flutter alarm app with custom scheduling, background services and push notifications for reliable wake-ups, plus system-level permissions and custom UI.', tags:['Flutter','Firebase'], code:'https://github.com/Krissh1102', color:'var(--blue)' },
-    { idx:'02', title:'Period Tracker', desc:'A privacy-focused, offline-first Flutter app with cycle prediction logic, local storage and calendar-based visualization.', tags:['Flutter','Node.js'], code:'https://github.com/Krissh1102', color:'var(--pink)' },
-    { idx:'03', title:'Ricoz E-Commerce App', desc:'Cross-platform Flutter shopping app with product listings, cart flow and a Node.js backend for auth, products and orders.', tags:['Flutter','Node.js','REST APIs'], code:'https://github.com/Krissh1102', color:'var(--purple)' },
-    { idx:'04', title:'LingoBREEZE Insights', desc:'End-to-end data pipeline in Python — cleaning, transforming and modeling language-learning user data to guide product decisions.', tags:['Python','Pandas','ML'], code:'https://github.com/Krissh1102', color:'var(--yellow)' }
+    { title:'Squad', desc:'Team formation for hackathons, built for hack4hack. Transactions, row locks and database constraints stop concurrent joins from overfilling a team. Includes JWT auth, expiring invites, live updates, and JUnit, Testcontainers and k6 tests.', tags:['Java 21','Spring Boot 3','PostgreSQL','React','Docker'], live:'https://teams-neon-two.vercel.app', code:'https://github.com/Krissh1102/Teams', color:'var(--blue)' },
+    { title:'Nyasa', desc:'Online store system for a silver jewellery business, built solo: a Spring Boot API, a React customer website and a Flutter admin panel for products, orders and inventory. Deploying on nyasa.in.', tags:['Java','Spring Boot','MySQL','React','Flutter'], note:'Private repo, walkthrough on request', color:'var(--pink)' },
+    { title:'ColdSipy', desc:'Ordering site for a home-run cold coffee business in Nanded City, Pune. Menu, cart, checkout, order history, delivery-area limits, and UPI or cash on delivery.', tags:['Next.js','React','Node.js','Cloudflare Workers'], live:'https://customer-web.coldsipy.workers.dev/', color:'var(--yellow)' },
+    { title:'Credify', desc:'Personal finance app with an AI assistant that answers questions from your own transactions. Also has a debt-payoff simulator (Snowball vs. Avalanche) and an old vs. new Indian tax regime calculator.', tags:['Next.js','PostgreSQL','Prisma','Gemini','Flutter'], code:'https://github.com/Krissh1102/credify-hack', color:'var(--purple)' }
   ];
   var TIMELINE = [
-    { date:'Feb 2026 – May 2026', role:'Data Analyst Intern', company:'LingoBREEZE', bullets:['Cleaned, transformed and analysed large datasets with Python, Pandas and NumPy','Designed and evaluated ML models to surface patterns in language-learning user data','Findings fed directly into product improvements and feature prioritization'] },
-    { date:'Nov 2024 – Apr 2025', role:'Flutter Developer Intern', company:'Happy', bullets:['Built a Flutter period tracking app with cycle logging, symptom tracking and predictions','Integrated Firebase Authentication and Firestore for secure, real-time sync across sessions'] },
-    { date:'Dec 2023 – Jun 2024', role:'Flutter Developer Intern', company:'Ricoz India', bullets:['Built a cross-platform e-commerce app in Flutter — product listings, cart, and UI/UX flows','Built and integrated Node.js backend APIs for auth, product management and order handling'] },
-    { date:'Expected 2027', role:'B.Tech, AI & Data Science', company:'ASSIMS IOIT, Pune', bullets:['Bridging coursework with production-grade Flutter and backend development','Deepening skills in Java, Spring Boot, DSA and machine learning'] }
+    { date:'Graduating Mar 2027', role:'B.Tech, AI & Data Science', company:'AISSMS Institute of Information Technology, Pune', bullets:['CGPA 7.5+ / 10'] },
+    { date:'Feb 2026 – May 2026', role:'Data Analyst Intern', company:'LingoBREEZE', bullets:['Cleaned and analysed large datasets with Python, Pandas and NumPy','Built and evaluated ML models to find patterns in language-learning user data','Findings fed into product improvements and feature priorities'] },
+    { date:'Nov 2024 – Apr 2025', role:'Full Stack Developer Intern', company:'Happy', bullets:['Built a cycle-tracking app in Flutter for Android and iOS, with symptom logging, a calendar view and cycle prediction','Set up the Firestore data model, Firebase Authentication and real-time sync'] },
+    { date:'Dec 2023 – Jun 2024', role:'Full Stack Developer Intern', company:'Ricoz India', bullets:['Built a Flutter e-commerce app with product listings, cart and checkout','Wrote Node.js REST APIs for authentication, products and orders, with token-based sessions and input validation'] }
   ];
 
   var skillGrid = document.getElementById('skill-grid');
@@ -459,8 +402,6 @@
     card.innerHTML =
       '<div class="skill-swatch" style="background:'+s.color+'"></div>' +
       '<h3>' + s.name + '</h3>' +
-      '<p>' + s.desc + '</p>' +
-      '<div class="skill-bar"><i data-pct="'+s.pct+'" style="background:'+s.color+'"></i></div>' +
       '<div class="tag-row">' + s.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('') + '</div>';
     skillGrid.appendChild(card);
   });
@@ -472,10 +413,13 @@
     card.innerHTML =
       '<div class="project-band" style="background:'+p.color+'"></div>' +
       '<div class="inner">' +
-      '<div class="idx">/'+p.idx+'</div>' +
       '<h3>'+p.title+'</h3>' +
       '<p>'+p.desc+'</p>' +
-      '<div class="project-links"><a class="link-chip" href="'+p.code+'" target="_blank" rel="noopener">Code ↗</a></div>' +
+      '<div class="project-links">' +
+        (p.live ? '<a class="link-chip" href="'+p.live+'" target="_blank" rel="noopener">Live ↗</a>' : '') +
+        (p.code ? '<a class="link-chip" href="'+p.code+'" target="_blank" rel="noopener">Code ↗</a>' : '') +
+        (p.note ? '<span class="note">'+p.note+'</span>' : '') +
+      '</div>' +
       '<div class="tag-row">'+p.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('')+'</div>' +
       '</div>';
     projectGrid.appendChild(card);
@@ -490,32 +434,16 @@
       '<div class="t-date">'+t.date+'</div>' +
       '<div class="t-role">'+t.role+'</div>' +
       '<div class="t-company">'+t.company+'</div>' +
-      '<span class="t-toggle">show details ▾</span>' +
       '<ul class="t-bullets">' + t.bullets.map(function(b){ return '<li>'+b+'</li>'; }).join('') + '</ul>' +
       '</div>';
-    var toggle = item.querySelector('.t-toggle');
-    toggle.addEventListener('click', function(){
-      item.classList.toggle('open');
-      toggle.textContent = item.classList.contains('open') ? 'hide details ▴' : 'show details ▾';
-    });
     timelineList.appendChild(item);
   });
 
-  var barObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting){
-        var bar = e.target.querySelector('.skill-bar i');
-        bar.style.width = bar.dataset.pct + '%';
-        barObs.unobserve(e.target);
-      }
-    });
-  }, { threshold:0.4 });
-  document.querySelectorAll('.skill-card').forEach(function(c){ barObs.observe(c); });
-
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobile-menu');
-  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
-  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+  function setMenu(open){ menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 })();
 </script>
 </body>
